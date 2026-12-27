@@ -1,0 +1,24 @@
+{
+  "_comment": "Copy to /userdata/qingping-home/control.json on the device and replace every <placeholder>. Do not commit the filled-in file. Lighting actions: relax, focus, off. Aircon actions: power_on, power_off, cool, heat, dry, temp_up, temp_down. In the aircon section, {action} is replaced with the action name in url, header values, and body_template.",
+  "hue": {
+    "bridge": "<bridge-ip>",
+    "group": "0",
+    "scenes": {
+      "focus": "<focus-scene-id>",
+      "relax": "<relax-scene-id>"
+    },
+    "username": "<hue-username>"
+  },
+  "aircon": {
+    "body_template": "{\"action\": \"{action}\"}",
+    "headers": {
+      "Authorization": "Bearer <token>",
+      "Content-Type": "application/json"
+    },
+    "method": "POST",
+    "url": "https://<endpoint>"
+  },
+  "video": {
+    "url": "rtsp://<host>:<port>/<path>"
+  }
+}

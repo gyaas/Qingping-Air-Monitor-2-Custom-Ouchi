@@ -1,0 +1,19 @@
+# Real configuration and secrets: keep on the device only
+settings.json
+credentials.json
+control.json
+*.pem
+*.key
+captures*.json
+
+# Device-side bundles and pairing state
+musegadget-bundle/
+musegadget-state*/
+wakeword/
+
+# Local tooling and build output
+adb.exe
+AdbWinApi.dll
+AdbWinUsbApi.dll
+__pycache__/
+*.pyc

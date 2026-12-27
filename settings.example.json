@@ -1,0 +1,101 @@
+{
+  "_comment": "Copy to /userdata/qingping-home/settings.json on the device. Missing file means defaults. All video settings live here: video.default-channel is url1..url12, video.tv-channel is url1..url12 and picks the TV page stream entry (example url12 = channel 2; missing/invalid falls back to the channel 4 entry), default-volume is initial percent 0-100, urlN.volume is the per-channel percent recorded when the volume bar is changed (empty/unset = default-volume), urlN.url is the stream url (rtsp://; http(s):// MJPEG e.g. KVM-over-IP device https://host/streamer/stream no audio; ws(s):// KVM-over-IP direct H.264 e.g. wss://host/api/media/ws?video=h264 no audio; wss://host/janus/ws KVM-over-IP WebRTC with audio; http(s):// .../x.m3u8 HLS and .../x.mpd DASH, H.264+AAC; srt://host:port SRT caller, MPEG-TS payload, optional ?streamid=&passphrase=&latency=; rtmp(s)://host/app/stream RTMP; empty url entries are omitted), stream-type is RTSP / MJPEG / Direct H.264 / WebRTC / WHEP (generic WebRTC egress, http(s) URL, H.264+Opus, Bearer token as https://:token@host/path userinfo) / HLS / DASH / SRT / RTMP (explicit route selection, takes priority over URL guessing; empty = guess from URL: .m3u8/.mpd/srt:///rtmp(s):// etc.), label is the dropdown name (empty = auto), aspect is 4:3 / 16:9 / default (keep source ratio), max-bitrate-kbps is an optional cap: HLS/DASH pick the highest variant at or under it, WebRTC/WHEP declare it as SDP b=AS and RTCP REMB (unset = no declaration). hue: initial-category is room/zone/all, initial-group is a group name, group/scenes are fallbacks for the legacy relax/focus/off buttons. auth is a credentials.json reference name (e.g. \"pikvm\"): only entries with auth get credentials injected from that section; no auth means no authentication. hue.sync-poll-seconds is the lighting sync box periodic state fetch interval in seconds while its screen is shown (default 4, same as home control app hue_poll; 0..60, decimals allowed, 0 = no periodic fetch; top-level hue_poll is also accepted). side-page-timeout-hours: side pages (experiment/TV/video/device) return to the main page after this many hours on one page (default 3, decimals allowed, 0 = never), so video playback cannot hold the speaker overnight and silence the alarm.",
+  "side-page-timeout-hours": 3,
+  "video": {
+    "default-channel": "url4",
+    "default-volume": 1,
+    "tv-channel": "url12",
+    "url1": {
+      "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "stream-type": "HLS",
+      "label": "HLS demo (Mux)",
+      "aspect": "16:9",
+      "max-bitrate-kbps": 1000,
+      "volume": ""
+    },
+    "url2": {
+      "url": "https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd",
+      "stream-type": "DASH",
+      "label": "DASH demo (BBB)",
+      "aspect": "16:9",
+      "max-bitrate-kbps": 1000
+    },
+    "url3": {
+      "url": "srt://try.antmedia.io:4200",
+      "stream-type": "SRT",
+      "label": "SRT (no public playback)",
+      "aspect": "16:9",
+      "_note": "No always-on public SRT playback stream is known. srt://try.antmedia.io:4200 is a publish ingest endpoint: the handshake connects but no media is played back. Replace with your own SRT sender (MPEG-TS payload), e.g. srt://host:port?streamid=...&passphrase=..."
+    },
+    "url4": {
+      "url": "rtsp://192.168.1.43:554/live/ch4/h264_aac",
+      "stream-type": "RTSP",
+      "label": "",
+      "aspect": "16:9"
+    },
+    "url5": {
+      "url": "https://<kvm-ip>/streamer/stream",
+      "stream-type": "MJPEG",
+      "auth": "pikvm",
+      "label": "KVM MJPEG",
+      "aspect": "16:9"
+    },
+    "url6": {
+      "url": "wss://<kvm-ip>/api/media/ws?video=h264",
+      "stream-type": "Direct H.264",
+      "auth": "pikvm",
+      "label": "KVM H.264",
+      "aspect": "16:9"
+    },
+    "url7": {
+      "url": "wss://<kvm-ip>/janus/ws",
+      "stream-type": "WebRTC",
+      "auth": "pikvm",
+      "label": "KVM WebRTC",
+      "aspect": "16:9"
+    },
+    "url8": {
+      "url": "https://director.millicast.com/api/whep/k9Mwad/multiview",
+      "stream-type": "WHEP",
+      "label": "WHEP demo",
+      "aspect": "16:9",
+      "max-bitrate-kbps": 1500
+    },
+    "url9": {
+      "url": "rtmp://ns8.indexforce.com/home/mystream",
+      "stream-type": "RTMP",
+      "label": "RTMP demo",
+      "aspect": "16:9"
+    },
+    "url10": {
+      "url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.mpd",
+      "stream-type": "DASH",
+      "label": "DASH Tears of Steel",
+      "aspect": "default",
+      "max-bitrate-kbps": 1000
+    },
+    "url11": {
+      "url": "https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd",
+      "stream-type": "DASH",
+      "label": "DASH Envivio",
+      "aspect": "16:9",
+      "max-bitrate-kbps": 1000
+    },
+    "url12": {
+      "url": "rtsp://192.168.1.43:554/live/ch2/h264_aac",
+      "stream-type": "RTSP",
+      "label": "Channel 2",
+      "aspect": "16:9"
+    }
+  },
+  "hue": {
+    "initial-category": "zone",
+    "initial-group": "\u30e9\u30a4\u30c8",
+    "group": "0",
+    "scenes": {
+      "relax": "",
+      "focus": ""
+    },
+    "sync-poll-seconds": 4
+  }
+}
